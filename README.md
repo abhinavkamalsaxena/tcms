@@ -26,14 +26,14 @@ Use managed services for PostgreSQL (Neon or Supabase), Redis (Upstash), and obj
 2. Create a Vercel project with **Root Directory = `backend`**.
 3. Vercel should detect `backend/vercel.json`; the Express app is served by `api/index.js`.
 4. Add environment variables: `DATABASE_URL`, `PGSSLMODE=require`, `REDIS_URL`, `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_ORIGIN` (the frontend URL; update after deploying the frontend).
-5. Deploy and test `https://YOUR-API.vercel.app/health`.
+5. Deploy and test `https://tcms-chi.vercel.app/health`.
 6. Run the SQL in `backend/db/schema.sql` in your managed PostgreSQL provider's SQL editor. This is a one-time schema setup; do not execute schema initialization on every serverless request.
 7. Seed sample users/project from a trusted machine with the backend `DATABASE_URL` configured: `cd backend && npm install && npm run seed`. Do not expose seed credentials in production. Change demo passwords or remove demo users before public launch.
 
 ### C. Deploy frontend
 
 1. Create another Vercel project from the same repository with **Root Directory = `frontend`**.
-2. Set `VITE_API_URL=https://YOUR-API.vercel.app` (no trailing slash).
+2. Set `VITE_API_URL=https://tcms-api.vercel.app` (no trailing slash).
 3. Deploy. Set backend `CLIENT_ORIGIN` to the deployed frontend origin and redeploy backend.
 
 ### D. Smoke test
