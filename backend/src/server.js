@@ -1,4 +1,8 @@
-import express from 'express';import cors from 'cors';import helmet from 'helmet';import rateLimit from 'express-rate-limit';import swaggerUi from 'swagger-ui-express';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
 import {pool,connectRedis,initDb} from './db.js';
 import authRoutes from './routes/auth.js';import projects from './routes/projects.js';import cases from './routes/testcases.js';import suites from './routes/suites.js';import executions from './routes/executions.js';import analytics from './routes/analytics.js';import users from './routes/users.js';import defects from './routes/defects.js';import audit from './routes/audit.js';
 const app=express();app.set('trust proxy',1);app.use(helmet({crossOriginResourcePolicy:{policy:'cross-origin'}}));app.use(cors({origin:(process.env.CLIENT_ORIGIN||'').split(',').filter(Boolean).length?(origin,cb)=>{if(!origin||process.env.CLIENT_ORIGIN.split(',').map(x=>x.trim()).includes(origin))cb(null,true);else cb(new Error('Origin not allowed'));}:true,credentials:false}));app.use(express.json({limit:'1mb'}));
